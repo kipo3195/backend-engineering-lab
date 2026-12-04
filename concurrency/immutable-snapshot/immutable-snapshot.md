@@ -22,3 +22,10 @@
 - Snapshot 참조를 안전하게 공유하기 위한 선택 : 객체 참조의 원자적 교체를 위한 volatile과 AtomicReference 비교
     - volatile과 AtomicReference 모두 객체 참조 교체의 원자성과 변경된 참조에 대한 가시성을 보장할 수 있습니다. 현재 설계에서는 단순 참조 교체만으로 요구사항을 충족할 수 있으므로 volatile을 사용하는 것도 가능합니다. 다만 향후 다중 갱신 주체에 의한 조건부 참조 교체가 필요한 경우를 고려하여 CAS 연산을 지원하는 AtomicReference를 선택하였습니다.
 
+## Verification
+
+- Snapshot 참조 교체 중에도 기존 조회 요청이 최초 참조한 Snapshot을 유지하는지 검증 [TC-001](./verification/TC-001.md)
+- Snapshot 생성 이후 내부 정책 데이터가 변경되지 않는지 검증 [TC-002](./verification/TC-002.md)
+- 정책 판단 시작부터 종료까지 서로 다른 버전의 정책이 혼재하지 않는지 검증 [TC-003](./verification/TC-003.md)
+- 참조 교체 직후 신규 요청이 변경된 Snapshot을 참조하는지 검증 [TC-004](./verification/TC-004.md)
+
