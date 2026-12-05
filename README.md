@@ -1,2 +1,36 @@
 # backend-engineering-lab
-시스템 안정성, 동시성, 데이터 정합성 및 성능을 중심으로, Java와 Spring을 주로 활용하여 구현하고 검증한 실무 중심의 백엔드 엔지니어링 사례 모음.
+
+시스템 안정성, 동시성, 데이터 정합성 및 성능을 중심으로, Java와 Spring을 주로 활용하여 구현하고 검증한 실무 중심의 백엔드 엔지니어링 사례 모음입니다.
+
+## Purpose
+
+단순한 기술 사용법이나 기능 구현을 넘어 다음과 같은 엔지니어링 과정을 기록합니다.
+
+- 시스템 환경과 특성에 따른 기술적 문제 정의
+- 문제 해결을 위한 설계 및 대안 비교
+- 설계 의도와 기술적 보장 사항 검증
+- 정량적 측정을 통한 설계 선택의 타당성 확인
+- 설계의 한계 및 개선 가능성 분석
+
+## Engineering Cases
+
+### Concurrency
+
+| Case | Description | Status |
+|---|---|---|
+| [Immutable Snapshot](./concurrency/immutable-snapshot/README.md) | 정책 갱신과 조회가 동시에 발생하는 환경에서 정책 일관성 보장 및 조회 지연 최소화 | In Progress |
+
+## Engineering Methodology
+
+각 기술 사례는 다음의 공통 구조를 기반으로 작성합니다.
+
+| Section | Description |
+|---|---|
+| Problem | 기술적 문제 및 영향 |
+| Design | 문제 해결을 위한 설계 |
+| Trade-off | 대안 비교 및 설계 선택의 근거 |
+| Verification | 설계 의도 및 기술적 보장 사항 검증 |
+| Measurement | 정량적 효과 측정 |
+| Limitation | 설계의 한계 및 적용 범위 |
+
+세부 문서 작성 기준은 [Document Guidelines](./docs/DOCUMENT_GUIDELINES.md)를 참고합니다.
