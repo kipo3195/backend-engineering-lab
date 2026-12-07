@@ -23,5 +23,6 @@
     - volatile과 AtomicReference 모두 객체 참조 교체의 원자성과 변경된 참조에 대한 가시성을 보장할 수 있습니다. 현재 설계에서는 단순 참조 교체만으로 요구사항을 충족할 수 있으므로 volatile을 사용하는 것도 가능합니다. 다만 향후 다중 갱신 주체에 의한 조건부 참조 교체가 필요한 경우를 고려하여 CAS 연산을 지원하는 AtomicReference를 선택하였습니다.
 
 ## Verification
-
 - [TC-001] [Snapshot 참조 교체 중에도 기존 조회 요청이 최초 참조한 Snapshot을 유지하는지 검증](./verification/TC-001.md)
+- [TC-002] [Snapshot 생성 이후 외부의 데이터 변경 시도에도 Snapshot 내부 상태가 유지되는지 검증](./verification/TC-002.md)
+- [TC-003] [Snapshot 참조 교체 이후 다른 스레드의 신규 조회 요청이 변경된 Snapshot을 참조하는지 검증](./verification/TC-003.md)
