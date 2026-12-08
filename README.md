@@ -18,7 +18,7 @@
 
 | Case | Description | Status |
 |---|---|---|
-| [Immutable Snapshot](./concurrency/immutable-snapshot/README.md) | 정책 갱신과 조회가 동시에 발생하는 환경에서 정책 일관성 보장 및 조회 지연 최소화 | In Progress |
+| [Immutable Snapshot](./concurrency/immutable-snapshot/README.md) | 정책 갱신과 조회가 동시에 발생하는 환경에서 정책 일관성 보장 및 조회 지연 최소화 | Completed |
 
 ## Engineering Methodology
 
