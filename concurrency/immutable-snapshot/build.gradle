@@ -18,5 +18,20 @@ dependencies {
 }
 
 test {
-    useJUnitPlatform()
+    useJUnitPlatform {
+        excludeTags 'measurement'
+    }
+}
+
+tasks.register('measurement', Test) {
+    description = '성능 측정 테스트를 실행한다.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'measurement'
+    }
+    maxParallelForks = 1
+    outputs.upToDateWhen { false }
+    testLogging.showStandardStreams = true
 }

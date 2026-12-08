@@ -22,12 +22,17 @@ public final class PolicyEvaluator {
 
     // 테스트에서 Global 점검과 Feature 점검 사이의 실행 순서를 제어하는 지점.
     Evaluation evaluate(Runnable afterGlobalCheck) {
-        PolicySnapshot snapshot = currentSnapshot.get();
+        return evaluateSnapshot(currentSnapshot.get(), afterGlobalCheck);
+    }
+
+    static Evaluation evaluateSnapshot(PolicySnapshot snapshot) {
+        return evaluateSnapshot(snapshot, () -> { });
+    }
+
+    private static Evaluation evaluateSnapshot(PolicySnapshot snapshot, Runnable afterGlobalCheck) {
         boolean globalEnabled = snapshot.globalEnabled();
-        //boolean globalEnabled = currentSnapshot.get().globalEnabled(); // 의도적으로 잘못된 구현 
         afterGlobalCheck.run();
         boolean featureEnabled = snapshot.featureEnabled();
-        //boolean featureEnabled = currentSnapshot.get().featureEnabled(); // 의도적으로 잘못된 구현 
         Decision decision = globalEnabled && featureEnabled ? Decision.ALLOW : Decision.DENY;
         return new Evaluation(snapshot, globalEnabled, featureEnabled, decision);
     }
