@@ -130,7 +130,7 @@ public final class PollingTaskService implements AutoCloseable {
             if (status == 202) {
                 tasks.put(taskId, new TaskStatus(taskId, State.FINISHED, DeliveryState.DELIVERED, result));
             }
-            // HTTP 500も観測可能にし、実行結果はFINISHEDのまま保存する。
+            // HTTP 500 응답도 확인할 수 있도록 하고, 작업 실행 상태는 FINISHED로 유지한다.
             attempt.complete(status);
         } catch (Throwable failure) {
             if (failure instanceof InterruptedException) {

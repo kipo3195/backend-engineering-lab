@@ -19,7 +19,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** TC-002: CallbackとPollingを共通の状態反映処理に接続するメモリ内の要求サービス。 */
+/** TC-002: Callback과 Polling이 공통 상태 반영 로직을 사용하도록 구성한 인메모리 기반 요청 서비스. */
 public final class PollingRequestService implements AutoCloseable {
     public enum State { INIT, ACCEPTED, FINISHED }
     public static final Duration POLL_INTERVAL = Duration.ofSeconds(30);
@@ -39,7 +39,7 @@ public final class PollingRequestService implements AutoCloseable {
     private final Clock clock;
     private final boolean failCallback;
 
-    /** failCallback=trueなら状態反映前にHTTP 500を返す。 */
+    /** failCallback이 true이면 작업 상태를 반영하기 전에 HTTP 500 응답을 반환한다. */
     public PollingRequestService(Clock clock, boolean failCallback) throws IOException {
         this.clock = clock;
         this.failCallback = failCallback;
@@ -137,7 +137,7 @@ public final class PollingRequestService implements AutoCloseable {
         }
     }
 
-    // CallbackとPollingの双方がこの処理を利用する。
+    // Callback과 Polling 모두 이 상태 반영 로직을 사용한다.
     private void applyResult(PollingTaskService.TaskStatus status) {
         if (status.state() == PollingTaskService.State.FINISHED) {
             tasks.computeIfPresent(status.taskId(), (id, task) -> new Task(id, State.FINISHED,

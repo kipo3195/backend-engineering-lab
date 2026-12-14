@@ -83,7 +83,7 @@ public final class RequestService implements AutoCloseable {
                 return;
             }
             beforeCallbackResponse.run();
-            exchange.sendResponseHeaders(200, -1);
+            exchange.sendResponseHeaders(202, -1);
         }
     }
 

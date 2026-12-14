@@ -37,6 +37,8 @@ Callback 통지 유실 이후 작업 상태 반영,
 
 ## Measurement
 
+- [MS-001: 동기·비동기 요청 응답, 전체 작업 완료 및 대기열 비교](./measurement/MS-001.md)
+
 ## Limitation
 
 ## Summary

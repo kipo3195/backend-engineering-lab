@@ -19,6 +19,7 @@
 | Case | Description | Status |
 |---|---|---|
 | [Immutable Snapshot](./concurrency/immutable-snapshot/README.md) | 정책 갱신과 조회가 동시에 발생하는 환경에서 정책 일관성 보장 및 조회 지연 최소화 | Completed |
+| [Async Task Lifecycle](./distributed-systems/async-task-lifecycle/README.md) | 장시간 작업이 발생하는 분산 서비스 환경에서 요청과 실행의 분리, 작업 상태 관리 및 미완료 작업 복구 | In Progress |
 
 ## Engineering Methodology
 
@@ -32,5 +33,6 @@
 | Verification | 설계 의도 및 기술적 보장 사항 검증 |
 | Measurement | 정량적 효과 측정 |
 | Limitation | 설계의 한계 및 적용 범위 |
+| Summary | 설계 선택과 검증·측정 결과에 대한 종합적 결론 |
 
 세부 문서 작성 기준은 [Document Guidelines](./docs/DOCUMENT_GUIDELINES.md)를 참고합니다.

@@ -78,7 +78,7 @@ public final class TaskService implements AutoCloseable {
                     .POST(HttpRequest.BodyPublishers.ofString(taskId.toString()))
                     .build();
             int status = client.send(callback, HttpResponse.BodyHandlers.discarding()).statusCode();
-            if (status != 200) {
+            if (status != 202) {
                 throw new IOException("Callback 전달 실패: HTTP " + status);
             }
             states.put(taskId, State.DELIVERED);
