@@ -19,7 +19,7 @@
 | Case | Description | Status |
 |---|---|---|
 | [Immutable Snapshot](./concurrency/immutable-snapshot/README.md) | 정책 갱신과 조회가 동시에 발생하는 환경에서 정책 일관성 보장 및 조회 지연 최소화 | Completed |
-| [Async Task Lifecycle](./distributed-systems/async-task-lifecycle/README.md) | 장시간 작업이 발생하는 분산 서비스 환경에서 요청과 실행의 분리, 작업 상태 관리 및 미완료 작업 복구 | In Progress |
+| [Async Task Lifecycle](./distributed-systems/async-task-lifecycle/README.md) | 장시간 작업이 발생하는 분산 서비스 환경에서 요청과 실행의 분리, 작업 상태 관리 및 미완료 작업 복구 | Completed |
 
 ## Engineering Methodology
 
