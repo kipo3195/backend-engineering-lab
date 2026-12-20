@@ -13,3 +13,6 @@ out/
 
 # macOS
 .DS_Store
+
+# Personal AI learning tools
+.agents/
