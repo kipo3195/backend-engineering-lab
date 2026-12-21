@@ -30,3 +30,4 @@
 
 - [TC-001] [단계별 실행 순서 및 데이터 전달 검증](./verification/TC-001.md)
 - [TC-002] [단계별 실행 중첩 검증](./verification/TC-002.md)
+- [TC-003] [단계별 실행의 자원을 독립적으로 제어할 수 있는지 검증](./verification/TC-003.md)

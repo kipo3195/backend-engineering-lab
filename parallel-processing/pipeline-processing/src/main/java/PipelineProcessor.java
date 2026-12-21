@@ -33,8 +33,8 @@ public class PipelineProcessor {
         // 진행 상황
         AtomicInteger nextInput = new AtomicInteger();
         AtomicInteger nextOutput = new AtomicInteger();
-        ExecutorService firstExecutor = Executors.newFixedThreadPool(firstStageWorkers);
-        ExecutorService secondExecutor = Executors.newFixedThreadPool(secondStageWorkers);
+        ExecutorService firstExecutor = Executors.newFixedThreadPool(firstStageWorkers); // 2
+        ExecutorService secondExecutor = Executors.newFixedThreadPool(secondStageWorkers); // 3
         
         try {
             List<Future<?>> producers = new ArrayList<>();
