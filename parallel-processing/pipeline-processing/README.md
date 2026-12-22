@@ -31,3 +31,8 @@
 - [TC-001] [단계별 실행 순서 및 데이터 전달 검증](./verification/TC-001.md)
 - [TC-002] [단계별 실행 중첩 검증](./verification/TC-002.md)
 - [TC-003] [단계별 실행의 자원을 독립적으로 제어할 수 있는지 검증](./verification/TC-003.md)
+- [TC-004] [중간 결과 저장 Queue 포화 상태 해제시 선행 단계의 작업 활성화 여부 검증](./verification/TC-004.md)
+
+
+## Measurement
+- [MS-001] [](./measurement/MS-001.md)

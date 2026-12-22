@@ -18,5 +18,20 @@ dependencies {
 }
 
 test {
-    useJUnitPlatform()
+    useJUnitPlatform {
+        excludeTags 'measurement'
+    }
+}
+
+tasks.register('measurement', Test) {
+    description = '순차 처리와 Pipeline 처리 성능을 측정한다.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'measurement'
+    }
+    maxParallelForks = 1
+    outputs.upToDateWhen { false }
+    testLogging.showStandardStreams = true
 }

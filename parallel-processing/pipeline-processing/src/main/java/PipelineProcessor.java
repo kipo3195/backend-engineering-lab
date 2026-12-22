@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -28,7 +29,7 @@ public class PipelineProcessor {
             List<I> requests, Function<I, M> firstStage, Function<M, O> secondStage
     ) throws InterruptedException, ExecutionException {
         List<I> inputs = List.copyOf(requests);
-        ArrayBlockingQueue<M> queue = new ArrayBlockingQueue<>(queueCapacity);
+        BlockingQueue<M> queue = createQueue(queueCapacity);
         ConcurrentLinkedQueue<O> results = new ConcurrentLinkedQueue<>();
         // 진행 상황
         AtomicInteger nextInput = new AtomicInteger();
@@ -73,5 +74,10 @@ public class PipelineProcessor {
             firstExecutor.shutdownNow();
             secondExecutor.shutdownNow();
         }
+    }
+
+    // 실제 Queue의 삽입/추출을 테스트에서 관측하기 위한 생성 지점.
+    <T> BlockingQueue<T> createQueue(int capacity) {
+        return new ArrayBlockingQueue<>(capacity);
     }
 }
