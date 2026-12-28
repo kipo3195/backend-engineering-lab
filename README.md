@@ -18,9 +18,20 @@
 
 | Case | Description | Status |
 |---|---|---|
-| [Immutable Snapshot](./concurrency/immutable-snapshot/README.md) | 정책 갱신과 조회가 동시에 발생하는 환경에서 정책 일관성 보장 및 조회 지연 최소화 | Completed |
+| [Immutable Snapshot](./concurrency/immutable-snapshot/README.md) | 정책 갱신과 조회가 동시에 발생하는 환경에서 데이터 일관성 보장 및 조회 지연 최소화 | Completed |
+
+### Distributed Systems
+
+| Case | Description | Status |
+|---|---|---|
 | [Async Task Lifecycle](./distributed-systems/async-task-lifecycle/README.md) | 장시간 작업이 발생하는 분산 서비스 환경에서 요청과 실행의 분리, 작업 상태 관리 및 미완료 작업 복구 | Completed |
-| [Pipeline Processing](./parallel-processing/pipeline-processing/README.md) | 다단계 작업 처리 과정에서 실행 단계를 중첩하는 Pipeline 구조를 적용하고, 작업 처리 성능 개선 효과와 단계별 병목 및 설계적 한계를 검증 | Completed |
+| [Admission Control](./distributed-systems/admission-control/README.md) | 분산 환경에서 제한된 처리 자원을 보호하기 위한 요청 수용 제어의 동작 원리, 정합성, 성능 및 장애 복구 검증 | In Progress |
+
+### Parallel Processing
+
+| Case | Description | Status |
+|---|---|---|
+| [Pipeline Processing](./parallel-processing/pipeline-processing/README.md) | 다단계 작업 처리 환경에서 Pipeline 구조를 통한 처리 성능 개선 효과, 단계별 병목 및 설계적 한계 검증 | Completed |
 
 ## Engineering Methodology
 
