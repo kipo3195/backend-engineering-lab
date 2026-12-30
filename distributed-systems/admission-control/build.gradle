@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    implementation 'io.lettuce:lettuce-core:6.6.0.RELEASE'
+    implementation 'org.apache.tomcat.embed:tomcat-embed-core:10.1.55'
+    implementation 'org.apache.tomcat.embed:tomcat-embed-websocket:10.1.55'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.12.2'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'redis.uri', System.getProperty('redis.uri', 'redis://127.0.0.1:16379')
+    testLogging.showStandardStreams = true
+    outputs.upToDateWhen { false }
+}
