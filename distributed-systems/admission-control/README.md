@@ -35,6 +35,10 @@
 
 ## Verification
 
+- [TC-001] [슬롯 할당 및 대기열 관리를 검증](./verification/TC-001.md)
+- [TC-002] [분산 환경에서 작업 권한 조회와 할당의 원자적 처리 검증](./verification/TC-002.md)
+- [TC-003] [인스턴스의 장애 발생 복구 과정에서의 가용 작업 권한의 정합성 검증](./verification/TC-003.md)
+
 ## Measurement
 
 ## Limitation
