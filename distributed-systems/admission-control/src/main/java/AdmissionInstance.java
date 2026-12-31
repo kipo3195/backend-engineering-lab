@@ -52,15 +52,25 @@ public final class AdmissionInstance implements AutoCloseable {
         context.addServletContainerInitializer(new WsSci(), null);
         Tomcat.addServlet(context, "default", new org.apache.catalina.servlets.DefaultServlet());
         context.addServletMappingDecoded("/", "default");
+
+        // /admissions을 처리하는 Servlet 생성
         Tomcat.addServlet(context, "admissions", new HttpServlet() {
             @Override
             protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+                // 짝수는 인스턴스 1, 홀수는 인스턴스 2
                 String requestId = request.getParameter("request");
                 try {
                     long syncTime = Long.parseLong(request.getParameter("syncTime"));
-                    beforeAdmission.accept(requestId);
+                    beforeAdmission.accept(requestId); // await(admissionTurns[index(request)], 10);
+                    // beforeAdmission에 정의된 람다 표현식 실행 = 요청별 Admission 진입 시점 제어
+                    // 0번 인덱스는 바로 통과 후 lua script 실행한 다음 afterAdmission.accept(requestId);를 통해 
+                    // 1번 인덱스의 latch를 countdown하도록 되어있음
+                    // 0이 1을 깨우고 2가 3을 깨우고 4가 5을 깨우는 구조.. 
+
                     String lease;
                     try {
+                        // lua script 실행
+                        // 최초 5개 이하의 요청인 경우 grate를 통해 권한 할당
                         lease = store.admit(requestId, syncTime);
                     } finally {
                         afterAdmission.accept(requestId);
@@ -86,7 +96,7 @@ public final class AdmissionInstance implements AutoCloseable {
                     }
                     workers.execute(() -> {
                         int current = active.incrementAndGet();
-                        maxActive.accumulateAndGet(current, Math::max);
+                        maxActive.accumulateAndGet(current, Math::max); // 현재의 maxActive와 현재 current중 Max, 별도로 반환값을 변수에 할당하지 않아도 maxActive 자체가 갱신
                         try {
                             beforeWork.run();
                             TimeUnit.MILLISECONDS.sleep(workTime.toMillis());
@@ -96,7 +106,7 @@ public final class AdmissionInstance implements AutoCloseable {
                             failures.add(failure);
                             return;
                         } finally {
-                            active.decrementAndGet();
+                            active.decrementAndGet(); // 작업 완료후 감소 
                         }
                         try {
                             if (!store.finish(requestId, id, lease).equals("FINISHED")) {
@@ -150,7 +160,7 @@ public final class AdmissionInstance implements AutoCloseable {
     }
 
     public static final class Notifications extends Endpoint {
-        @Override
+        @Override // 소켓 연결시 정보를 저장하는 공간인거같은데 
         public void onOpen(Session session, EndpointConfig config) {
             var instance = (AdmissionInstance) config.getUserProperties().get("instance");
             session.getUserProperties().put("instance", instance);

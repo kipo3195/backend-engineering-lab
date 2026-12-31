@@ -3,6 +3,7 @@
 local slots, leases, queue, scores, states, running, audit, channel = unpack(KEYS)
 local action, request, owner, token, score = unpack(ARGV)
 
+-- 이력관리
 local function record(kind, id, instance, lease)
     redis.call('RPUSH', audit, table.concat({kind, id, instance or '-', lease or '-',
         redis.call('HGET', scores, id) or '0',
@@ -11,6 +12,7 @@ local function record(kind, id, instance, lease)
         redis.call('ZCARD', queue), redis.call('HLEN', leases)}, '|'))
 end
 
+-- 5이하가 아닌 5보다 작을때 발급 할 수 있어야 하며, 자신의 인스턴스 뿐 아니라 등록된 모든 인스턴스를 탐색해야된다. 
 local function available()
     for i = 1, 2 do
         if tonumber(redis.call('HGET', slots, tostring(i)) or '0') < 5 then

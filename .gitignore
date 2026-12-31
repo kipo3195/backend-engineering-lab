@@ -16,3 +16,6 @@ out/
 
 # Personal AI learning tools
 .agents/
+
+# learning
+**/learning/

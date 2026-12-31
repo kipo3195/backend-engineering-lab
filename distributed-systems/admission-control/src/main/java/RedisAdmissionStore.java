@@ -43,6 +43,7 @@ public final class RedisAdmissionStore implements AutoCloseable {
     }
 
     public String admit(String request, long syncTime) {
+        // Long.toString(syncTime)
         return transition("ADMIT", request, "-", UUID.randomUUID().toString(), Long.toString(syncTime));
     }
 
