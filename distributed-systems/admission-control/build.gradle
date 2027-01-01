@@ -23,6 +23,7 @@ dependencies {
 test {
     useJUnitPlatform()
     systemProperty 'redis.uri', System.getProperty('redis.uri', 'redis://127.0.0.1:16379')
+    systemProperty 'verification.classpath', sourceSets.test.runtimeClasspath.asPath
     testLogging.showStandardStreams = true
     outputs.upToDateWhen { false }
 }

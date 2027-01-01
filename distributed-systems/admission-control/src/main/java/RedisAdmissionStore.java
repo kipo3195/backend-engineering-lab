@@ -20,13 +20,22 @@ public final class RedisAdmissionStore implements AutoCloseable {
     private final String script;
 
     public RedisAdmissionStore(String uri, String namespace) throws IOException {
-        try (var input = RedisAdmissionStore.class.getResourceAsStream("/admission.lua")) {
-            if (input == null) throw new IOException("admission.lua missing");
+        this(uri, namespace, false);
+    }
+
+    public RedisAdmissionStore(String uri, String namespace, boolean lifecycle) throws IOException {
+        String resource = lifecycle ? "/lifecycle-admission.lua" : "/admission.lua";
+        try (var input = RedisAdmissionStore.class.getResourceAsStream(resource)) {
+            if (input == null) throw new IOException(resource + " missing");
             script = new String(input.readAllBytes(), StandardCharsets.UTF_8);
         }
-        keys = new String[]{namespace + ":slots", namespace + ":leases", namespace + ":queue",
+        String[] baseKeys = new String[]{namespace + ":slots", namespace + ":leases", namespace + ":queue",
                 namespace + ":scores", namespace + ":states", namespace + ":running",
                 namespace + ":audit", namespace + ":events"};
+        keys = lifecycle ? java.util.stream.Stream.concat(java.util.Arrays.stream(baseKeys),
+                java.util.stream.Stream.of(namespace + ":instances", namespace + ":heartbeat:1",
+                        namespace + ":heartbeat:2", namespace + ":control", namespace + ":metrics"))
+                .toArray(String[]::new) : baseKeys;
         client = RedisClient.create(uri);
         connection = client.connect();
         events = client.connectPubSub();
@@ -45,6 +54,10 @@ public final class RedisAdmissionStore implements AutoCloseable {
     public String admit(String request, long syncTime) {
         // Long.toString(syncTime)
         return transition("ADMIT", request, "-", UUID.randomUUID().toString(), Long.toString(syncTime));
+    }
+
+    public String admit(String request, long syncTime, String instance) {
+        return transition("ADMIT", request, instance, UUID.randomUUID().toString(), Long.toString(syncTime));
     }
 
     public String start(String request, String instance, String lease) {
@@ -66,6 +79,18 @@ public final class RedisAdmissionStore implements AutoCloseable {
     public Map<String, String> states() { return connection.sync().hgetall(keys[4]); }
     public Map<String, String> running() { return connection.sync().hgetall(keys[5]); }
     public List<String> audit() { return connection.sync().lrange(keys[6], 0, -1); }
+
+    // TC-003의 제어·관찰 정보도 실행별 이름 공간에 격리한다.
+    public String lifecycle(String action, String instance) {
+        return transition(action, "-", instance, Long.toString(ProcessHandle.current().pid()), "0");
+    }
+    public Map<String, String> instances() { return connection.sync().hgetall(keys[8]); }
+    public Map<String, String> metrics() { return connection.sync().hgetall(keys[12]); }
+    public void metric(String field, int value) {
+        connection.sync().hset(keys[12], field, Integer.toString(value));
+    }
+    public String control(String field) { return connection.sync().hget(keys[11], field); }
+    public void control(String field, String value) { connection.sync().hset(keys[11], field, value); }
 
     /** Deletes only this run's UUID namespace, never FLUSHDB. Call after both instances stop. */
     public void cleanup() { connection.sync().del(keys); }

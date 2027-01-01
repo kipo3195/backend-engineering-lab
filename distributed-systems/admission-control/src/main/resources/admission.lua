@@ -34,8 +34,14 @@ if action == 'ADMIT' then
         return redis.call('HGET', leases, request) or 'QUEUED'
     end
     redis.call('HSET', scores, request, score)
-    local instance = available()
-    if instance and redis.call('ZCARD', queue) == 0 then
+    local instance
+    -- TC-002는 요청을 받은 인스턴스의 조회와 할당을 같은 Lua 실행에서 처리한다.
+    if owner == '-' then
+        instance = available()
+    else
+        if tonumber(redis.call('HGET', slots, owner) or '0') < 5 then instance = owner end
+    end
+    if instance and (owner ~= '-' or redis.call('ZCARD', queue) == 0) then
         grant(request, instance, token)
         return instance .. '|' .. token
     end

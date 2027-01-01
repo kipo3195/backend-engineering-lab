@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
-/** TC-001 fixture: one HTTP/WebSocket server and ten workers per instance. */
+/** Verification fixture: one HTTP/WebSocket server and ten workers per instance. */
 public final class AdmissionInstance implements AutoCloseable {
     private final String id;
     private final RedisAdmissionStore store;
@@ -40,6 +40,13 @@ public final class AdmissionInstance implements AutoCloseable {
     public AdmissionInstance(String id, RedisAdmissionStore store, Duration workTime,
                              Runnable beforeWork, Runnable beforeFinish,
                              Consumer<String> beforeAdmission, Consumer<String> afterAdmission) throws Exception {
+        this(id, store, workTime, beforeWork, beforeFinish, beforeAdmission, afterAdmission, false);
+    }
+
+    public AdmissionInstance(String id, RedisAdmissionStore store, Duration workTime,
+                             Runnable beforeWork, Runnable beforeFinish,
+                             Consumer<String> beforeAdmission, Consumer<String> afterAdmission,
+                             boolean admitOnReceivingInstance) throws Exception {
         this.id = id;
         this.store = store;
         baseDirectory = Files.createTempDirectory("admission-" + id + "-");
@@ -61,17 +68,15 @@ public final class AdmissionInstance implements AutoCloseable {
                 String requestId = request.getParameter("request");
                 try {
                     long syncTime = Long.parseLong(request.getParameter("syncTime"));
-                    beforeAdmission.accept(requestId); // await(admissionTurns[index(request)], 10);
-                    // beforeAdmission에 정의된 람다 표현식 실행 = 요청별 Admission 진입 시점 제어
-                    // 0번 인덱스는 바로 통과 후 lua script 실행한 다음 afterAdmission.accept(requestId);를 통해 
-                    // 1번 인덱스의 latch를 countdown하도록 되어있음
-                    // 0이 1을 깨우고 2가 3을 깨우고 4가 5을 깨우는 구조.. 
+                    // TC별로 등록 순서를 고정하거나 모든 요청을 함께 출발시킨다.
+                    beforeAdmission.accept(requestId);
 
                     String lease;
                     try {
                         // lua script 실행
                         // 최초 5개 이하의 요청인 경우 grate를 통해 권한 할당
-                        lease = store.admit(requestId, syncTime);
+                        lease = admitOnReceivingInstance
+                                ? store.admit(requestId, syncTime, id) : store.admit(requestId, syncTime);
                     } finally {
                         afterAdmission.accept(requestId);
                     }
