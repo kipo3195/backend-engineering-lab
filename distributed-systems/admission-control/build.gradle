@@ -27,3 +27,26 @@ test {
     testLogging.showStandardStreams = true
     outputs.upToDateWhen { false }
 }
+
+// 성능 측정은 Redis와 자원 제한 컨테이너를 사용하므로 일반 검증과 분리한다.
+tasks.register('measurementJar', Jar) {
+    dependsOn testClasses
+    archiveFileName = 'measurement.jar'
+    from sourceSets.main.output
+    from sourceSets.test.output
+}
+
+tasks.register('measurementDist', Sync) {
+    dependsOn measurementJar
+    into layout.buildDirectory.dir('ms001-image')
+    from(tasks.named('measurementJar')) { into 'lib' }
+    from(configurations.testRuntimeClasspath) { into 'lib' }
+    from('scripts/ms001/Dockerfile')
+}
+
+tasks.register('measurement', Exec) {
+    dependsOn measurementDist
+    group = 'verification'
+    description = 'MS-001: 2 CPU / 512 MiB 작업 서버 2개와 실시간 전송 서버 1개로 18회 측정한다.'
+    commandLine 'python3', 'scripts/ms001/run.py'
+}

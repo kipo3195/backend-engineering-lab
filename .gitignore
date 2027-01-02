@@ -19,3 +19,6 @@ out/
 
 # learning
 **/learning/
+
+# Local measurement artifacts
+/distributed-systems/admission-control/artifacts/
